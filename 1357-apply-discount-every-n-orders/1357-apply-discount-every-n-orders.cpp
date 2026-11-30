@@ -3,13 +3,14 @@ private:
     int customerNumber = 0;
     int nth, discount;
     vector<int> prod, prices;
-    unordered_map<int, int> priceById;
+    vector<int> priceById;
 public:
     Cashier(int n, int discount, vector<int>& products, vector<int>& prices) {
         this -> nth = n;
         this -> discount = discount;
         this -> prod = products;
         this -> prices = prices;
+        this -> priceById.assign(201, 0); 
 
         for(int i = 0; i < products.size(); i++) {
             priceById[products[i]] = prices[i];
@@ -18,6 +19,7 @@ public:
     
     double getBill(vector<int> product, vector<int> amount) {
         customerNumber ++;
+        
         double bill = 0.0;
 
         for(int i = 0; i < product.size(); i++) {
