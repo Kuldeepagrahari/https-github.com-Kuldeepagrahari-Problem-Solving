@@ -2,14 +2,11 @@ class Cashier {
 private:
     int customerNumber = 0;
     int nth, discount;
-    vector<int> prod, prices;
     vector<int> priceById;
 public:
     Cashier(int n, int discount, vector<int>& products, vector<int>& prices) {
         this -> nth = n;
         this -> discount = discount;
-        this -> prod = products;
-        this -> prices = prices;
         this -> priceById.assign(201, 0); 
 
         for(int i = 0; i < products.size(); i++) {
