@@ -3,7 +3,7 @@ private:
     int customerNumber = 0;
     int nth, discount;
     vector<int> prod, prices;
-    map<int, int> priceById;
+    unordered_map<int, int> priceById;
 public:
     Cashier(int n, int discount, vector<int>& products, vector<int>& prices) {
         this -> nth = n;
