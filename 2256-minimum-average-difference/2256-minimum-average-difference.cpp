@@ -2,10 +2,7 @@ class Solution {
 public:
     int minimumAverageDifference(vector<int>& nums) {
         int n = nums.size();
-        long long totalSum = 0;
-
-        for(int x: nums)
-            totalSum += x;
+        long long totalSum = accumulate(nums.begin(), nums.end(), 0LL);
         
         long long avgDiff;
         long long minAvgDiff = LLONG_MAX, prefSum = 0, sufSum = 0;
